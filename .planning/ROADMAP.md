@@ -29,7 +29,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. A CellValue holds exactly one of: Number, String, Bool, or Error — and the type is inspectable without casting
   3. The engine distinguishes FormulaVertex, ValueVertex, and EmptyVertex as separate types
   4. A cell reference struct carries col, row, col_absolute, row_absolute fields — never a plain string
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 01-01-PLAN.md — TDD: CellAddress, CellValue union, CellRef, Vertex types, A1 conversion functions
 
 ### Phase 2: Formula Parser
 **Goal**: A purely functional parser converts formula strings into a typed AST and a flat dependency list, with correct operator precedence and no runtime side effects
@@ -85,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Cell Model | 0/? | Not started | - |
+| 1. Cell Model | 0/1 | Planning complete | - |
 | 2. Formula Parser | 0/? | Not started | - |
 | 3. Dependency Graph | 0/? | Not started | - |
 | 4. Evaluator and Functions | 0/? | Not started | - |
