@@ -109,49 +109,49 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CELL-01 | — | Pending |
-| CELL-02 | — | Pending |
-| CELL-03 | — | Pending |
-| CELL-04 | — | Pending |
-| PARS-01 | — | Pending |
-| PARS-02 | — | Pending |
-| PARS-03 | — | Pending |
-| PARS-04 | — | Pending |
-| PARS-05 | — | Pending |
-| PARS-06 | — | Pending |
-| DAG-01 | — | Pending |
-| DAG-02 | — | Pending |
-| DAG-03 | — | Pending |
-| DAG-04 | — | Pending |
-| DAG-05 | — | Pending |
-| DAG-06 | — | Pending |
-| EVAL-01 | — | Pending |
-| EVAL-02 | — | Pending |
-| EVAL-03 | — | Pending |
-| EVAL-04 | — | Pending |
-| FUNC-01 | — | Pending |
-| FUNC-02 | — | Pending |
-| FUNC-03 | — | Pending |
-| FUNC-04 | — | Pending |
-| FUNC-05 | — | Pending |
-| FUNC-06 | — | Pending |
-| FUNC-07 | — | Pending |
-| FUNC-08 | — | Pending |
-| REPL-01 | — | Pending |
-| REPL-02 | — | Pending |
-| REPL-03 | — | Pending |
-| REPL-04 | — | Pending |
-| REPL-05 | — | Pending |
-| REPL-06 | — | Pending |
-| DBG-01 | — | Pending |
-| PERS-01 | — | Pending |
-| PERS-02 | — | Pending |
+| CELL-01 | Phase 1 | Pending |
+| CELL-02 | Phase 1 | Pending |
+| CELL-03 | Phase 1 | Pending |
+| CELL-04 | Phase 1 | Pending |
+| PARS-01 | Phase 2 | Pending |
+| PARS-02 | Phase 2 | Pending |
+| PARS-03 | Phase 2 | Pending |
+| PARS-04 | Phase 2 | Pending |
+| PARS-05 | Phase 2 | Pending |
+| PARS-06 | Phase 2 | Pending |
+| DAG-01 | Phase 3 | Pending |
+| DAG-02 | Phase 3 | Pending |
+| DAG-03 | Phase 3 | Pending |
+| DAG-04 | Phase 3 | Pending |
+| DAG-05 | Phase 3 | Pending |
+| DAG-06 | Phase 3 | Pending |
+| EVAL-01 | Phase 4 | Pending |
+| EVAL-02 | Phase 4 | Pending |
+| EVAL-03 | Phase 4 | Pending |
+| EVAL-04 | Phase 4 | Pending |
+| FUNC-01 | Phase 4 | Pending |
+| FUNC-02 | Phase 4 | Pending |
+| FUNC-03 | Phase 4 | Pending |
+| FUNC-04 | Phase 4 | Pending |
+| FUNC-05 | Phase 4 | Pending |
+| FUNC-06 | Phase 4 | Pending |
+| FUNC-07 | Phase 4 | Pending |
+| FUNC-08 | Phase 4 | Pending |
+| REPL-01 | Phase 5 | Pending |
+| REPL-02 | Phase 5 | Pending |
+| REPL-03 | Phase 5 | Pending |
+| REPL-04 | Phase 5 | Pending |
+| REPL-05 | Phase 5 | Pending |
+| REPL-06 | Phase 5 | Pending |
+| DBG-01 | Phase 5 | Pending |
+| PERS-01 | Phase 5 | Pending |
+| PERS-02 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 37 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 37 ⚠️
+- Mapped to phases: 37 (complete)
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-13*
-*Last updated: 2026-04-13 after initial definition*
+*Last updated: 2026-04-13 after roadmap creation*
