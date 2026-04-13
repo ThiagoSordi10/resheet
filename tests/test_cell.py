@@ -8,6 +8,14 @@ from resheet.cell import (
     letter_to_col,
     parse_a1,
     to_a1,
+    NumberVal,
+    StringVal,
+    BoolVal,
+    CellError,
+    CellRef,
+    FormulaVertex,
+    ValueVertex,
+    EmptyVertex,
 )
 
 
@@ -91,3 +99,136 @@ def test_cell_address_hashable():
 def test_cell_address_equality():
     assert CellAddress(0, 0) == CellAddress(0, 0)
     assert CellAddress(0, 0) != CellAddress(1, 0)
+
+
+# ---------------------------------------------------------------------------
+# CELL-02: CellValue union — four variants
+# ---------------------------------------------------------------------------
+
+def test_cell_value_construction():
+    assert NumberVal(42.0).value == 42.0
+    assert StringVal("hello").value == "hello"
+    assert BoolVal(True).value is True
+    assert CellError('#DIV/0!').code == '#DIV/0!'
+
+
+def classify_value(v) -> str:
+    match v:
+        case NumberVal(value=n):
+            return "number"
+        case StringVal(value=s):
+            return "string"
+        case BoolVal(value=b):
+            return "bool"
+        case CellError(code=c):
+            return "error"
+        case _:
+            return "unknown"
+
+
+def test_cell_value_pattern_match():
+    assert classify_value(NumberVal(1.0)) == "number"
+    assert classify_value(StringVal("hi")) == "string"
+    assert classify_value(BoolVal(False)) == "bool"
+    assert classify_value(CellError('#REF!')) == "error"
+
+
+def test_cell_error_codes():
+    for code in ['#DIV/0!', '#REF!', '#NAME?', '#VALUE!', '#CIRC!']:
+        assert CellError(code).code == code
+
+
+def test_cell_value_frozen():
+    with pytest.raises(FrozenInstanceError):
+        nv = NumberVal(1.0)
+        nv.value = 2.0  # type: ignore
+    with pytest.raises(FrozenInstanceError):
+        sv = StringVal("a")
+        sv.value = "b"  # type: ignore
+    with pytest.raises(FrozenInstanceError):
+        bv = BoolVal(True)
+        bv.value = False  # type: ignore
+    with pytest.raises(FrozenInstanceError):
+        ce = CellError('#REF!')
+        ce.code = '#NAME?'  # type: ignore
+
+
+# ---------------------------------------------------------------------------
+# CELL-03: Vertex types — FormulaVertex, ValueVertex, EmptyVertex
+# ---------------------------------------------------------------------------
+
+def test_vertex_types_distinct():
+    fv = FormulaVertex(address=CellAddress(0, 0), formula='=A1+1')
+    vv = ValueVertex(address=CellAddress(0, 0), value=NumberVal(1.0))
+    ev = EmptyVertex(address=CellAddress(0, 0))
+    assert type(fv) != type(vv)
+    assert type(vv) != type(ev)
+    assert type(fv) != type(ev)
+
+
+def test_formula_vertex_computed_mutable():
+    fv = FormulaVertex(address=CellAddress(0, 0), formula='=A1+1')
+    assert fv.computed is None
+    fv.computed = NumberVal(42.0)
+    assert fv.computed == NumberVal(42.0)
+
+
+def test_value_vertex_holds_cell_value():
+    vv = ValueVertex(address=CellAddress(0, 0), value=NumberVal(10.0))
+    assert vv.value == NumberVal(10.0)
+
+
+def test_empty_vertex_has_address():
+    ev = EmptyVertex(address=CellAddress(0, 0))
+    assert ev.address == CellAddress(0, 0)
+
+
+def classify_vertex(v) -> str:
+    match v:
+        case FormulaVertex(address=a, formula=f):
+            return "formula"
+        case ValueVertex(address=a, value=val):
+            return "value"
+        case EmptyVertex(address=a):
+            return "empty"
+        case _:
+            return "unknown"
+
+
+def test_vertex_pattern_match():
+    fv = FormulaVertex(address=CellAddress(0, 0), formula='=SUM(A1:B3)')
+    vv = ValueVertex(address=CellAddress(1, 0), value=StringVal("hello"))
+    ev = EmptyVertex(address=CellAddress(2, 0))
+    assert classify_vertex(fv) == "formula"
+    assert classify_vertex(vv) == "value"
+    assert classify_vertex(ev) == "empty"
+
+
+# ---------------------------------------------------------------------------
+# CELL-04: CellRef — cell reference with absolute/relative flags
+# ---------------------------------------------------------------------------
+
+def test_cell_ref_defaults():
+    cr = CellRef(col=0, row=0)
+    assert cr.col_absolute is False
+    assert cr.row_absolute is False
+
+
+def test_cell_ref_absolute_variants():
+    cr1 = CellRef(0, 0, col_absolute=True, row_absolute=False)
+    assert cr1.col_absolute is True
+    assert cr1.row_absolute is False
+
+    cr2 = CellRef(0, 0, col_absolute=False, row_absolute=True)
+    assert cr2.col_absolute is False
+    assert cr2.row_absolute is True
+
+    cr3 = CellRef(0, 0, col_absolute=True, row_absolute=True)
+    assert cr3.col_absolute is True
+    assert cr3.row_absolute is True
+
+
+def test_cell_ref_frozen():
+    cr = CellRef(col=0, row=0)
+    with pytest.raises(FrozenInstanceError):
+        cr.col = 1  # type: ignore
